@@ -1,6 +1,8 @@
-      - name: Check Android project files
+- name: Check Android project files
         run: |
-          ls -la android ls -la android/app/java -version
+          ls -la android
+          ls -la android/app
+          java -version
 name: Build Hesham TV 4K APK
 
 on:
