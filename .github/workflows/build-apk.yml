@@ -1,8 +1,3 @@
-- name: Check Android project files
-        run: |
-          ls -la android
-          ls -la android/app
-          java -version
 name: Build Hesham TV 4K APK
 
 on:
@@ -15,6 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Check Android project files
+        run: |
+          ls -la android
+          ls -la android/app
+          java -version
 
       - uses: actions/setup-java@v4
         with:
@@ -29,7 +30,6 @@ jobs:
       - run: |
           yes | sdkmanager --licenses || true
           sdkmanager "platforms;android-36" "build-tools;36.0.0" || true
-
       - run: flutter pub get
       - run: flutter build apk --release -t lib/main.dart
 
