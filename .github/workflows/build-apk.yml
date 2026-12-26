@@ -30,5 +30,3 @@ jobs:
         with:
           name: hesham-tv-4k-apk
           path: build/app/outputs/flutter-apk/app-release.apk
-
-          path: build/app/outputs/flutter-apk/app-release.apk
