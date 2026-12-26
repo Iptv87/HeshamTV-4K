@@ -18,12 +18,22 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install required NDK (26.1.10909125)
+        run: |
+          sdkmanager "ndk;26.1.10909125" || true
+
       - name: Setup Flutter 3.24.0
         uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
           cache: true
+
+      - name: Print Flutter version
+        run: flutter --version
 
       - name: Clean old lock file & gradle cache
         run: |
