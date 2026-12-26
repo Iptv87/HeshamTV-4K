@@ -40,7 +40,8 @@ class XtreamApi {
     return [];
   }
 
-  static Future> getVodInfo(XtreamAccount acc, String vodId) async {
+  // ✅ تم التصحيح: Future<Map<String, dynamic>> بدلاً من Future>
+  static Future<Map<String, dynamic>> getVodInfo(XtreamAccount acc, String vodId) async {
     final res = await http.get(Uri.parse('${acc.apiUrl}&action=get_vod_info&vod_id=$vodId'));
     if (res.statusCode == 200) return jsonDecode(res.body) as Map<String, dynamic>;
     return {};
