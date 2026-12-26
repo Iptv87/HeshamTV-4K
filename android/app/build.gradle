@@ -7,7 +7,8 @@ plugins {
 android {
     namespace = "com.example.hesham_tv_4k"
     compileSdk = 36
-    ndkVersion = flutter.ndkVersion
+    // ✅ تم الإصلاح: فرض NDK 26.1.10909125 بدلاً من flutter.ndkVersion (23.1.7779620)
+    ndkVersion = "26.1.10909125"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
