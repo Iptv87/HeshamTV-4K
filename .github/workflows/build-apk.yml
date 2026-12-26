@@ -9,31 +9,42 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-      - name: Check Android project files
-        run: |
-          ls -la android
-          ls -la android/app
-          java -version
-
-      - uses: actions/setup-java@v4
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - uses: subosito/flutter-action@v2
+      - name: Setup Flutter 3.24.0
+        uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
+          cache: true
 
-      - run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platforms;android-36" "build-tools;36.0.0" || true
-      - run: flutter pub get
-      - run: flutter build apk --release -t lib/main.dart
+      - name: Clean old lock file & gradle cache
+        run: |
+          rm -f pubspec.lock
+          rm -rf android/.gradle
 
-      - uses: actions/upload-artifact@v4
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify resolved dependency versions
+        run: |
+          flutter pub deps --style=compact | grep -E "package_info_plus|wakelock_plus" || true
+
+      - name: Build release APK
+        run: flutter build apk --release -t lib/main.dart
+
+      - name: Upload APK as artifact
+        uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: hesham-tv-4k-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: warn
+          retention-days: 30
