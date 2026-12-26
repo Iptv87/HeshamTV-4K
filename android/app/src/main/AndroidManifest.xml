@@ -5,6 +5,7 @@
 
     <application
         android:label="Hesham TV 4K"
+        android:name="${applicationName}"
         android:usesCleartextTraffic="true"
         android:icon="@mipmap/ic_launcher">
         <activity
