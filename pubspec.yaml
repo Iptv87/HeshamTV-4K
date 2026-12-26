@@ -1,4 +1,4 @@
-name: hesham_tv_4k
+name: Hesham_tv_4k
 description: Hesham TV 4K - Xtream IPTV for Android Mobile & TV
 publish_to: 'none'
 version: 1.0.0+1
@@ -12,7 +12,7 @@ dependencies:
   http: ^1.2.2
   shared_preferences: ^2.3.2
   media_kit: ^1.1.10+1
-  media_kit_video: ^1.2.4
+  media_kit_video: 1.2.4
   media_kit_libs_video: ^1.0.4
   cached_network_image: ^3.4.1
 
@@ -21,10 +21,11 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^4.0.0
 
-# فرض إصدارات متوافقة مع Flutter 3.24.0 / AGP 8.5.2 / Kotlin 1.9.24
+# فرض إصدارات متوافقة مع Flutter 3.24.0 / AGP / Kotlin / compileSdk 36
 dependency_overrides:
   package_info_plus: 8.3.1
-  wakelock_plus: 1.2.8   # ← تم التصحيح: إزالة ".1" غير الصالحة
+  wakelock_plus: 1.2.8
+  media_kit_video: 1.2.4
 
 flutter:
   uses-material-design: true
