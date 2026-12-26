@@ -21,11 +21,10 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^4.0.0
 
-# فرض إصدارات متوافقة مع Flutter 3.24 / AGP 8.5.2 / Kotlin 1.9.24
-# package_info_plus و wakelock_plus يُجلبان بشكل غير مباشر
+# فرض إصدارات متوافقة مع Flutter 3.24.0 / AGP 8.5.2 / Kotlin 1.9.24
 dependency_overrides:
   package_info_plus: 8.3.1
-  wakelock_plus: 1.2.8.1
+  wakelock_plus: 1.2.8   # ← تم التصحيح: إزالة ".1" غير الصالحة
 
 flutter:
   uses-material-design: true
